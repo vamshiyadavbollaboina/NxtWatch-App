@@ -8,10 +8,8 @@ It supports features like **video browsing, trending videos, gaming videos, vide
 ## 🎥 Demo
 
 - **Success View:** [Watch Demo](https://assets.ccbp.in/frontend/content/react-js/nxt-watch-output-v0.mp4)  
-  Shows the application working as expected, displaying videos, search, and navigation.
 
 - **Failure View:** [Watch Demo](https://assets.ccbp.in/frontend/content/react-js/nxt-watch-failure-output-v0.mp4)  
-  Demonstrates how the app handles API failures, network errors, or empty search results.
 
 
 ---
