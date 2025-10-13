@@ -1,6 +1,3 @@
-Got it! Here's your **Jobby App README** rewritten in the same structured format as your **Nxt Watch example**, with tables, icons, and sections for clarity:
-
-````markdown
 # 💼 Jobby App
 
 A React.js application for browsing, filtering, and viewing job listings — **Jobby App**. The app supports multiple routes such as Home, Jobs, Job Details, and Not Found. It also includes **JWT authentication**, **API integration**, **responsive design**, and dynamic filtering by employment type, salary range, and search keyword.
