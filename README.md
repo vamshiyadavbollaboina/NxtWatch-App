@@ -19,158 +19,277 @@ It supports features like **video browsing, trending videos, gaming videos, vide
 ![Failure View](https://assets.ccbp.in/frontend/content/react-js/nxt-watch-failure-output-v0.mp4)
 
 ---
+Sure — here’s the **entire README** formatted inside a single Markdown code block for direct copy-paste into your GitHub repository 👇
 
-## 🖥️ Features
+````markdown
+# 🎬 Nxt Watch App
 
-- **Authentication**
-  - Login with username and password
-  - JWT-based authentication
-  - Show/hide password toggle
-  - Redirects based on authentication status
-
-- **Home Route**
-  - Search videos
-  - View video list with thumbnails and channel info
-  - Handles no videos and failure scenarios
-  - Navigate to Video Details, Trending, Gaming, and Saved Videos routes
-
-- **Trending & Gaming Routes**
-  - Display trending/gaming videos
-  - Handles loading, failure, and empty scenarios
-  - Navigate to other routes
-
-- **Video Item Details**
-  - Watch videos with `react-player`
-  - Like, Dislike, and Save functionalities
-  - Save videos to Saved Videos route
-  - Active/inactive button states
-
-- **Saved Videos**
-  - Display saved videos
-  - Handle empty saved videos scenario
-  - Navigate to Video Details
-
-- **Responsive Design**
-  - Supports mobile, tablet, and desktop layouts
-  - Light and Dark theme support
-
-- **Not Found & Logout Popup**
-  - Handles invalid routes
-  - Logout confirmation popup
+A React.js application that mimics the functionality of a YouTube-like video streaming platform — **Nxt Watch**.  
+The app provides multiple routes for video exploration such as Home, Trending, Gaming, Saved Videos, and Video Details.  
+It also supports **light/dark themes**, **JWT authentication**, and **state management with Context API**.
 
 ---
 
-## 🛠️ Tech Stack
+## 🚀 Set Up Instructions
 
-- **Frontend:** React.js, Styled Components
-- **Video Player:** react-player
-- **Date Formatting:** date-fns
-- **Authentication:** JWT, Cookies
-- **API Integration:** REST APIs
-
----
-
-## 🔗 API Endpoints
-
-- **Login:** `POST https://apis.ccbp.in/login`
-- **Home Videos:** `GET https://apis.ccbp.in/videos/all?search=`
-- **Trending Videos:** `GET https://apis.ccbp.in/videos/trending`
-- **Gaming Videos:** `GET https://apis.ccbp.in/videos/gaming`
-- **Video Details:** `GET https://apis.ccbp.in/videos/:id`
-
----
-
-## 🚀 Installation
-
-1. Clone the repository:
-
+### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/nxt-watch.git
+git clone https://github.com/<your-username>/nxt-watch.git
+cd nxt-watch
 ````
 
-2. Navigate to the project folder:
-
-```bash
-cd nxt-watch
-```
-
-3. Install dependencies:
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-4. Start the application:
+### 3. Run the app
 
 ```bash
 npm start
 ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+The app runs by default at
+👉 `http://localhost:3000/`
 
 ---
 
-## 👤 Credentials
+## 🧠 Application Overview
 
-```text
-Username: rahul
-Password: rahul@2021
-```
+The Nxt Watch app provides a video browsing experience with authentication, theme switching, and video saving capabilities.
 
----
+Users can:
 
-## 🎨 Design Assets
-
-* Nxt Watch Logo (Light): ![Logo](https://assets.ccbp.in/frontend/react-js/nxt-watch-logo-light-theme-img.png)
-* Nxt Watch Logo (Dark): ![Logo](https://assets.ccbp.in/frontend/react-js/nxt-watch-logo-dark-theme-img.png)
-* Profile Image: ![Profile](https://assets.ccbp.in/frontend/react-js/nxt-watch-profile-img.png)
-* Failure View Light: ![Failure Light](https://assets.ccbp.in/frontend/react-js/nxt-watch-failure-view-light-theme-img.png)
-* Failure View Dark: ![Failure Dark](https://assets.ccbp.in/frontend/react-js/nxt-watch-failure-view-dark-theme-img.png)
-
-> Full list of design assets and videos can be found in the project documentation.
+* Login using valid credentials.
+* Browse videos from multiple categories (Home, Trending, Gaming).
+* View individual video details with player.
+* Like, Dislike, and Save videos.
+* Switch between Light and Dark themes.
+* Logout securely.
 
 ---
 
-## 📝 Notes
+## 🔐 User Credentials (for testing)
 
-* All routes are protected and redirect unauthenticated users to the login page.
-* Light theme is applied by default.
-* Saved videos are maintained in local state.
+| Username | Password   |
+| -------- | ---------- |
+| rahul    | rahul@2021 |
 
 ---
 
-## 📂 Folder Structure
+## 🧭 Routes
+
+| Path            | Description                     |
+| --------------- | ------------------------------- |
+| `/login`        | Login page                      |
+| `/`             | Home page with all videos       |
+| `/trending`     | Trending videos list            |
+| `/gaming`       | Gaming videos list              |
+| `/saved-videos` | User-saved videos list          |
+| `/videos/:id`   | Video item details page         |
+| `/not-found`    | Fallback route for invalid URLs |
+
+---
+
+## 🧩 Functionality Breakdown
+
+### 🔑 **Login Route**
+
+* Validates user credentials via POST request to `https://apis.ccbp.in/login`
+* Displays error message for invalid credentials.
+* On success, stores JWT token in cookies and redirects to Home.
+* “Show Password” checkbox toggles password visibility.
+* Redirects authenticated users away from `/login` to Home.
+
+---
+
+### 🏠 **Home Route**
+
+* Fetches all videos via `GET https://apis.ccbp.in/videos/all?search=`
+* Displays Loader while fetching.
+* Handles Failure View and Retry functionality.
+* Search bar allows video filtering.
+* Displays "No Videos Found" when list is empty.
+* Each video click redirects to `/videos/:id`.
+* Contains Sidebar for navigation.
+
+---
+
+### 🔥 **Trending Route**
+
+* Fetches trending videos via `GET https://apis.ccbp.in/videos/trending`
+* Displays Loader and Failure View handling.
+* Retry button triggers refetch.
+* Sidebar links navigate between routes.
+
+---
+
+### 🎮 **Gaming Route**
+
+* Fetches gaming videos via `GET https://apis.ccbp.in/videos/gaming`
+* Displays Loader and handles failure.
+* Retry button triggers refetch.
+
+---
+
+### 🎥 **Video Item Details Route**
+
+* Fetches video details via `GET https://apis.ccbp.in/videos/:id`
+* Displays video via `react-player`.
+* Handles Loader, Failure View, and Retry.
+* Allows **Like**, **Dislike**, and **Save** functionality.
+* Saved videos persist in Saved Videos list.
+* Active button color: `#2563eb`
+* Inactive button color: `#64748b`
+
+---
+
+### 💾 **Saved Videos Route**
+
+* Displays all user-saved videos.
+* If no videos are saved, shows “No Saved Videos Found”.
+* Clicking a video navigates to its details page.
+
+---
+
+### ❌ **Not Found Route**
+
+* Displays when an invalid URL is entered.
+
+---
+
+## 🧭 **Navigation & Header**
+
+* Clicking the Nxt Watch logo redirects to Home.
+* Theme toggle button (`data-testid="theme"`) switches between Light and Dark themes.
+* Logout button triggers popup confirmation using `reactjs-popup`.
+* Popup “Cancel” closes it; “Confirm” logs out and redirects to Login.
+
+---
+
+## 🎨 **Theme Specifications**
+
+| Element                  | Light Theme | Dark Theme |
+| ------------------------ | ----------- | ---------- |
+| Home Background          | `#f9f9f9`   | `#181818`  |
+| Trending Background      | `#f9f9f9`   | `#0f0f0f`  |
+| Gaming Background        | `#f9f9f9`   | `#0f0f0f`  |
+| Saved Videos Background  | `#f9f9f9`   | `#0f0f0f`  |
+| Video Details Background | `#f9f9f9`   | `#0f0f0f`  |
+
+---
+
+## ⚙️ **APIs Used**
+
+| API                                       | Method | Description                   |
+| ----------------------------------------- | ------ | ----------------------------- |
+| `https://apis.ccbp.in/login`              | POST   | Authenticate user and get JWT |
+| `https://apis.ccbp.in/videos/all?search=` | GET    | Get all videos list           |
+| `https://apis.ccbp.in/videos/trending`    | GET    | Get trending videos           |
+| `https://apis.ccbp.in/videos/gaming`      | GET    | Get gaming videos             |
+| `https://apis.ccbp.in/videos/:id`         | GET    | Get video details             |
+
+---
+
+## 🧰 **Libraries & Packages**
+
+* **React Router DOM** – for routing
+* **Styled Components** – for component-level styling
+* **reactjs-popup** – for logout confirmation popup
+* **react-loader-spinner** – for loader component
+* **react-player** – for video playback
+* **date-fns** – for date formatting using `formatDistanceToNow`
+* **js-cookie** – for handling JWT tokens
+
+---
+
+## 🧪 **Testing Requirements**
+
+Ensure the following test attributes and behaviors are implemented for test success:
+
+* `data-testid="loader"` on loader container
+* `data-testid="searchButton"` on search icon button
+* `data-testid="theme"` on theme toggle
+* Route container `data-testid`:
+
+  * `home`
+  * `trending`
+  * `gaming`
+  * `savedVideos`
+  * `videoItemDetails`
+* Banner `data-testid="banner"` and close button `data-testid="close"`
+* Proper alt text:
+
+  * `"website logo"`
+  * `"nxt watch logo"`
+  * `"video thumbnail"`
+  * `"channel logo"`
+  * `"failure view"`
+
+---
+
+## 🧱 **Folder Structure**
 
 ```
 nxt-watch/
-├── public/
+│
 ├── src/
 │   ├── components/
-│   ├── routes/
-│   ├── utils/
+│   │   ├── Login/
+│   │   ├── Home/
+│   │   ├── Trending/
+│   │   ├── Gaming/
+│   │   ├── SavedVideos/
+│   │   ├── VideoItemDetails/
+│   │   ├── Header/
+│   │   ├── Sidebar/
+│   │   ├── FailureView/
+│   │   └── Loader/
+│   ├── context/
+│   │   └── ThemeContext.js
 │   ├── App.js
 │   ├── index.js
-│   └── ...
+│   └── styledComponents.js
+│
 ├── package.json
 └── README.md
 ```
 
 ---
 
-## ⚡ License
+## 📸 **UI Features**
 
-This project is **MIT Licensed**.
+* Responsive design
+* Dynamic light/dark theme
+* Interactive sidebar navigation
+* Popup-based logout confirmation
+* Real-time video search
+* Saved videos persistence
+* React Player integration for smooth playback
 
 ---
 
-## 🔗 References
+## 💡 **Tips**
 
-* [React Popup Documentation](https://learning.ccbp.in/frontend-development/course?c_id=2f4192f7-7495-49ca-a6ce-6b74005e25f1&s_id=b01fca1c-aa5c-4d79-b81e-0220e7649bd0&t_id=416f0cab-8425-413b-9157-c7b4d4ae4467)
-* [React Video Player Documentation](https://learning.ccbp.in/frontend-development/course?c_id=2f4192f7-7495-49ca-a6ce-6b74005e25f1&s_id=b6392b63-25f6-4215-be09-9f23ad91d789&t_id=416f0cab-8425-413b-9157-c7b4d4ae4467)
+* Wrap Loader with:
+
+  ```html
+  <div className="loader-container" data-testid="loader">
+    <Loader type="ThreeDots" color="#ffffff" height="50" width="50" />
+  </div>
+  ```
+* Use `formatDistanceToNow(new Date(publishedAt))` for "time ago" formatting.
+
+---
+
+## 🧾 **License**
+
+This project is licensed under the **MIT License**.
 
 ```
 
 ---
 
-If you want, I can also make a **more compact version with badges, live demo link, and setup instructions for GitHub** that looks super professional for your repo front page. Do you want me to do that?
+✅ Copy the above block exactly into your `README.md` file in your GitHub repository — it will render perfectly with Markdown styling.
 ```
