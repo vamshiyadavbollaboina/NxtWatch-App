@@ -5,14 +5,16 @@ It supports features like **video browsing, trending videos, gaming videos, vide
 
 ---
 
-## 📽️ Demo
+## 🎥 Demo
 
-**Success View**(https://assets.ccbp.in/frontend/content/react-js/nxt-watch-output-v0.mp4)
+- **Success View:** [Watch Demo](https://assets.ccbp.in/frontend/content/react-js/nxt-watch-output-v0.mp4)  
+  Shows the application working as expected, displaying videos, search, and navigation.
 
-**Failure View**(https://assets.ccbp.in/frontend/content/react-js/nxt-watch-failure-output-v0.mp4)
+- **Failure View:** [Watch Demo](https://assets.ccbp.in/frontend/content/react-js/nxt-watch-failure-output-v0.mp4)  
+  Demonstrates how the app handles API failures, network errors, or empty search results.
+
 
 ---
-Sure — here’s the **entire README** formatted inside a single Markdown code block for direct copy-paste into your GitHub repository 👇
 
 # 🎬 Nxt Watch App
 
