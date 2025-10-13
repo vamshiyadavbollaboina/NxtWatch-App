@@ -9,11 +9,11 @@ It supports features like **video browsing, trending videos, gaming videos, vide
 
 **Success View**
 
-![Success View](https://assets.ccbp.in/frontend/content/react-js/nxt-watch-output-v0.mp4)
+(https://assets.ccbp.in/frontend/content/react-js/nxt-watch-output-v0.mp4)
 
 **Failure View**
 
-![Failure View](https://assets.ccbp.in/frontend/content/react-js/nxt-watch-failure-output-v0.mp4)
+(https://assets.ccbp.in/frontend/content/react-js/nxt-watch-failure-output-v0.mp4)
 
 ---
 Sure — here’s the **entire README** formatted inside a single Markdown code block for direct copy-paste into your GitHub repository 👇
