@@ -34,3 +34,21 @@ It also supports **light/dark themes**, **JWT authentication**, and **state mana
 ```bash
 git clone https://github.com/<your-username>/nxt-watch.git
 cd nxt-watch
+```
+🧠 Application Overview
+
+The Nxt Watch app provides a video browsing experience with authentication, theme switching, and video saving capabilities.
+
+Users can:
+
+Login using valid credentials
+
+Browse videos from multiple categories (Home, Trending, Gaming)
+
+View individual video details with player
+
+Like, Dislike, and Save videos
+
+Switch between Light and Dark themes
+
+Logout securely
