@@ -1,7 +1,6 @@
 # 🎬 Nxt Watch
 
-**Nxt Watch** is a React.js-based video streaming platform inspired by YouTube.  
-It supports features like **video browsing, trending videos, gaming videos, video details view, saved videos, JWT authentication, and light/dark themes**.
+**Nxt Watch** is a React.js-based video streaming platform inspired by YouTube.It supports features like **video browsing, trending videos, gaming videos, video details view, saved videos, JWT authentication, and light/dark themes**.
 
 ---
 
@@ -16,9 +15,7 @@ It supports features like **video browsing, trending videos, gaming videos, vide
 
 # 🎬 Nxt Watch App
 
-A React.js application that mimics the functionality of a YouTube-like video streaming platform — **Nxt Watch**.  
-The app provides multiple routes for video exploration such as Home, Trending, Gaming, Saved Videos, and Video Details.  
-It also supports **light/dark themes**, **JWT authentication**, and **state management with Context API**.
+A React.js application that mimics the functionality of a YouTube-like video streaming platform — **Nxt Watch**.The app provides multiple routes for video exploration such as Home, Trending, Gaming, Saved Videos, and Video Details.It also supports **light/dark themes**, **JWT authentication**, and **state management with Context API**.
 
 ---
 
@@ -181,35 +178,6 @@ Users can:
 * **react-player** – for video playback
 * **date-fns** – for date formatting using `formatDistanceToNow`
 * **js-cookie** – for handling JWT tokens
-
----
-
-## 🧱 **Folder Structure**
-
-```
-nxt-watch/
-│
-├── src/
-│   ├── components/
-│   │   ├── Login/
-│   │   ├── Home/
-│   │   ├── Trending/
-│   │   ├── Gaming/
-│   │   ├── SavedVideos/
-│   │   ├── VideoItemDetails/
-│   │   ├── Header/
-│   │   ├── Sidebar/
-│   │   ├── FailureView/
-│   │   └── Loader/
-│   ├── context/
-│   │   └── ThemeContext.js
-│   ├── App.js
-│   ├── index.js
-│   └── styledComponents.js
-│
-├── package.json
-└── README.md
-```
 
 ---
 
