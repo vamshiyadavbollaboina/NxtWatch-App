@@ -232,24 +232,6 @@ Ensure the following `data-testid` attributes and `alt` text values are used for
 | Channel Logos (Home) | `channel logo` |
 | Failure View Images | `failure view` |
 
-### 💡 Tips
-
-**Loader Implementation:**
-
-```jsx
-<div className="loader-container" data-testid="loader">
-  <Loader type="ThreeDots" color="#ffffff" height="50" width="50" />
-</div>
-```
-
-**Date Formatting:**
-
-```javascript
-import {formatDistanceToNow} from 'date-fns'
-// Use the function on a Date object derived from publishedAt
-formatDistanceToNow(new Date(publishedAt)) 
-```
-
 -----
 
 ## 🧱 Folder Structure
