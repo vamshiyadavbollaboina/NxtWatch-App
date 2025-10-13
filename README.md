@@ -1,15 +1,16 @@
-# 🎬 Nxt Watch App
+Got it! Here's your **Jobby App README** rewritten in the same structured format as your **Nxt Watch example**, with tables, icons, and sections for clarity:
 
-A React.js application that mimics the functionality of a YouTube-like video streaming platform — **Nxt Watch**.The app provides multiple routes for video exploration such as Home, Trending, Gaming, Saved Videos, and Video Details.It also supports **light/dark themes**, **JWT authentication**, and **state management with Context API**.
+````markdown
+# 💼 Jobby App
+
+A React.js application for browsing, filtering, and viewing job listings — **Jobby App**. The app supports multiple routes such as Home, Jobs, Job Details, and Not Found. It also includes **JWT authentication**, **API integration**, **responsive design**, and dynamic filtering by employment type, salary range, and search keyword.
 
 ---
 
 ## 🎥 Demo
 
-- **Success View:** [Watch Demo](https://assets.ccbp.in/frontend/content/react-js/nxt-watch-output-v0.mp4)  
-
-- **Failure View:** [Watch Demo](https://assets.ccbp.in/frontend/content/react-js/nxt-watch-failure-output-v0.mp4)  
-
+- **Success View:** [Watch Demo](https://assets.ccbp.in/frontend/content/react-js/jobby-app-success-output-v0.mp4)  
+- **Failure View:** [Watch Demo](https://assets.ccbp.in/frontend/content/react-js/jobby-app-failure-output-v1.mp4)  
 
 ---
 
@@ -17,8 +18,8 @@ A React.js application that mimics the functionality of a YouTube-like video str
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/<your-username>/nxt-watch.git
-cd nxt-watch
+git clone https://github.com/<your-username>/jobby-app.git
+cd jobby-app
 ````
 
 ### 2. Install dependencies
@@ -38,21 +39,6 @@ The app runs by default at
 
 ---
 
-## 🧠 Application Overview
-
-The Nxt Watch app provides a video browsing experience with authentication, theme switching, and video saving capabilities.
-
-Users can:
-
-* Login using valid credentials.
-* Browse videos from multiple categories (Home, Trending, Gaming).
-* View individual video details with player.
-* Like, Dislike, and Save videos.
-* Switch between Light and Dark themes.
-* Logout securely.
-
----
-
 ## 🔐 User Credentials (for testing)
 
 | Username | Password   |
@@ -63,15 +49,13 @@ Users can:
 
 ## 🧭 Routes
 
-| Path            | Description                     |
-| --------------- | ------------------------------- |
-| `/login`        | Login page                      |
-| `/`             | Home page with all videos       |
-| `/trending`     | Trending videos list            |
-| `/gaming`       | Gaming videos list              |
-| `/saved-videos` | User-saved videos list          |
-| `/videos/:id`   | Video item details page         |
-| `/not-found`    | Fallback route for invalid URLs |
+| Path         | Description                          |
+| ------------ | ------------------------------------ |
+| `/login`     | Login page                           |
+| `/`          | Home page with Find Jobs button      |
+| `/jobs`      | Job listings with filters and search |
+| `/jobs/:id`  | Job Item Details page                |
+| `/not-found` | Fallback route for invalid URLs      |
 
 ---
 
@@ -80,59 +64,42 @@ Users can:
 ### 🔑 **Login Route**
 
 * Validates user credentials via POST request to `https://apis.ccbp.in/login`
-* Displays error message for invalid credentials.
-* On success, stores JWT token in cookies and redirects to Home.
-* “Show Password” checkbox toggles password visibility.
-* Redirects authenticated users away from `/login` to Home.
+* Displays error messages for invalid credentials.
+* Stores JWT token in cookies on success and redirects to Home.
+* Redirects authenticated users from `/login` to Home.
+* Unauthenticated users accessing `/`, `/jobs`, or `/jobs/:id` are redirected to login.
 
 ---
 
 ### 🏠 **Home Route**
 
-* Fetches all videos via `GET https://apis.ccbp.in/videos/all?search=`
-* Displays Loader while fetching.
-* Handles Failure View and Retry functionality.
-* Search bar allows video filtering.
-* Displays "No Videos Found" when list is empty.
-* Each video click redirects to `/videos/:id`.
-* Contains Sidebar for navigation.
+* Accessible only to authenticated users.
+* Clicking **Find Jobs** navigates to `/jobs`.
 
 ---
 
-### 🔥 **Trending Route**
+### 💼 **Jobs Route**
 
-* Fetches trending videos via `GET https://apis.ccbp.in/videos/trending`
-* Displays Loader and Failure View handling.
-* Retry button triggers refetch.
-* Sidebar links navigate between routes.
+* Fetches profile data (`https://apis.ccbp.in/profile`) and job listings (`https://apis.ccbp.in/jobs`) via GET requests.
+* Filters jobs by:
 
----
-
-### 🎮 **Gaming Route**
-
-* Fetches gaming videos via `GET https://apis.ccbp.in/videos/gaming`
-* Displays Loader and handles failure.
-* Retry button triggers refetch.
+  * **Employment Type**
+  * **Salary Range**
+  * **Search keyword**
+* Displays loader while fetching data.
+* Handles failure responses with Retry buttons.
+* Shows "No Jobs Found" when job list is empty.
+* Clicking a job navigates to `/jobs/:id`.
 
 ---
 
-### 🎥 **Video Item Details Route**
+### 📄 **Job Item Details Route**
 
-* Fetches video details via `GET https://apis.ccbp.in/videos/:id`
-* Displays video via `react-player`.
-* Handles Loader, Failure View, and Retry.
-* Allows **Like**, **Dislike**, and **Save** functionality.
-* Saved videos persist in Saved Videos list.
-* Active button color: `#2563eb`
-* Inactive button color: `#64748b`
-
----
-
-### 💾 **Saved Videos Route**
-
-* Displays all user-saved videos.
-* If no videos are saved, shows “No Saved Videos Found”.
-* Clicking a video navigates to its details page.
+* Fetches detailed job information via `https://apis.ccbp.in/jobs/:id`.
+* Displays loader during fetching.
+* Shows **similar jobs**.
+* Clicking **Visit** opens company website in a new tab.
+* Handles failure with Retry button.
 
 ---
 
@@ -144,45 +111,76 @@ Users can:
 
 ## 🧭 **Navigation & Header**
 
-* Clicking the Nxt Watch logo redirects to Home.
-* Theme toggle button (`data-testid="theme"`) switches between Light and Dark themes.
-* Logout button triggers popup confirmation using `reactjs-popup`.
-* Popup “Cancel” closes it; “Confirm” logs out and redirects to Login.
+* Clicking the **Jobby App logo** redirects to Home.
+* **Home** and **Jobs** links navigate to respective pages.
+* **Logout** button clears JWT token and redirects to `/login`.
 
 ---
 
 ## ⚙️ **APIs Used**
 
-| API                                       | Method | Description                   |
-| ----------------------------------------- | ------ | ----------------------------- |
-| `https://apis.ccbp.in/login`              | POST   | Authenticate user and get JWT |
-| `https://apis.ccbp.in/videos/all?search=` | GET    | Get all videos list           |
-| `https://apis.ccbp.in/videos/trending`    | GET    | Get trending videos           |
-| `https://apis.ccbp.in/videos/gaming`      | GET    | Get gaming videos             |
-| `https://apis.ccbp.in/videos/:id`         | GET    | Get video details             |
+| API                             | Method | Description                                   |
+| ------------------------------- | ------ | --------------------------------------------- |
+| `https://apis.ccbp.in/login`    | POST   | Authenticate user and get JWT                 |
+| `https://apis.ccbp.in/profile`  | GET    | Get user profile details                      |
+| `https://apis.ccbp.in/jobs`     | GET    | Get list of jobs with optional filters        |
+| `https://apis.ccbp.in/jobs/:id` | GET    | Get detailed job information and similar jobs |
 
 ---
 
 ## 🧰 **Libraries & Packages**
 
-* **React Router DOM** – for routing
-* **Styled Components** – for component-level styling
-* **reactjs-popup** – for logout confirmation popup
-* **react-loader-spinner** – for loader component
-* **react-player** – for video playback
-* **date-fns** – for date formatting using `formatDistanceToNow`
-* **js-cookie** – for handling JWT tokens
+* **React Router DOM** – Routing
+* **Axios / Fetch** – API calls
+* **react-loader-spinner** – Loader display
+* **js-cookie** – JWT token handling
+* **Styled Components / CSS** – Styling
+* **date-fns** – For date formatting
 
 ---
 
 ## 📸 **UI Features**
 
-* Responsive design
-* Dynamic light/dark theme
-* Interactive sidebar navigation
-* Popup-based logout confirmation
-* Real-time video search
-* Saved videos persistence
-* React Player integration for smooth playback
+* Responsive design for multiple screen sizes
+* Loader during API requests
+* Failure and No Jobs views
+* Dynamic job filtering (employment type, salary range, search)
+* Display of profile info and similar jobs
+* Interactive header with logo, navigation, and logout
 
 ---
+
+## 🎨 **Colors & Fonts**
+
+| Color Hex | Usage              |
+| --------- | ------------------ |
+| #64748b   | Text / Secondary   |
+| #4f46e5   | Buttons / Primary  |
+| #f8fafc   | Background         |
+| #272727   | Dark text / Header |
+| #ffffff   | White / Cards      |
+| #b6c5ff   | Highlight elements |
+| #6366f1   | Buttons / Links    |
+| #2c364c   | Footer / Panels    |
+| #000000   | Text               |
+| #fbbf24   | Badge / Accent     |
+
+**Font-family:** Roboto
+
+---
+
+## 📌 Notes
+
+* All components are in `src/components`.
+* Folder names and pre-filled code should not be changed.
+* Use proper `alt` attributes for images and `data-testid` for tests.
+* Employment types and salary ranges are provided as lists in the app.
+
+---
+
+```
+
+If you want, I can **also add a “Tables for Job Filters” section and “Sample API Responses” tables** to make it look even more professional like a full GitHub README.  
+
+Do you want me to do that?
+```
