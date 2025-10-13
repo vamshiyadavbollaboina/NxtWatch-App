@@ -1,6 +1,3 @@
-Here’s a clean, comprehensive README you can use for your **Nxt Watch** GitHub project:
-
-````markdown
 # 🎬 Nxt Watch
 
 **Nxt Watch** is a React.js-based video streaming platform inspired by YouTube.  
@@ -21,7 +18,6 @@ It supports features like **video browsing, trending videos, gaming videos, vide
 ---
 Sure — here’s the **entire README** formatted inside a single Markdown code block for direct copy-paste into your GitHub repository 👇
 
-````markdown
 # 🎬 Nxt Watch App
 
 A React.js application that mimics the functionality of a YouTube-like video streaming platform — **Nxt Watch**.  
@@ -204,31 +200,6 @@ Users can:
 
 ---
 
-## 🧪 **Testing Requirements**
-
-Ensure the following test attributes and behaviors are implemented for test success:
-
-* `data-testid="loader"` on loader container
-* `data-testid="searchButton"` on search icon button
-* `data-testid="theme"` on theme toggle
-* Route container `data-testid`:
-
-  * `home`
-  * `trending`
-  * `gaming`
-  * `savedVideos`
-  * `videoItemDetails`
-* Banner `data-testid="banner"` and close button `data-testid="close"`
-* Proper alt text:
-
-  * `"website logo"`
-  * `"nxt watch logo"`
-  * `"video thumbnail"`
-  * `"channel logo"`
-  * `"failure view"`
-
----
-
 ## 🧱 **Folder Structure**
 
 ```
@@ -269,27 +240,3 @@ nxt-watch/
 * React Player integration for smooth playback
 
 ---
-
-## 💡 **Tips**
-
-* Wrap Loader with:
-
-  ```html
-  <div className="loader-container" data-testid="loader">
-    <Loader type="ThreeDots" color="#ffffff" height="50" width="50" />
-  </div>
-  ```
-* Use `formatDistanceToNow(new Date(publishedAt))` for "time ago" formatting.
-
----
-
-## 🧾 **License**
-
-This project is licensed under the **MIT License**.
-
-```
-
----
-
-✅ Copy the above block exactly into your `README.md` file in your GitHub repository — it will render perfectly with Markdown styling.
-```
