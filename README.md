@@ -160,18 +160,6 @@ Users can:
 
 ---
 
-## 🎨 **Theme Specifications**
-
-| Element                  | Light Theme | Dark Theme |
-| ------------------------ | ----------- | ---------- |
-| Home Background          | `#f9f9f9`   | `#181818`  |
-| Trending Background      | `#f9f9f9`   | `#0f0f0f`  |
-| Gaming Background        | `#f9f9f9`   | `#0f0f0f`  |
-| Saved Videos Background  | `#f9f9f9`   | `#0f0f0f`  |
-| Video Details Background | `#f9f9f9`   | `#0f0f0f`  |
-
----
-
 ## ⚙️ **APIs Used**
 
 | API                                       | Method | Description                   |
