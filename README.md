@@ -1,6 +1,6 @@
-# 🎬 Nxt Watch
+# 🎬 Nxt Watch App
 
-**Nxt Watch** is a React.js-based video streaming platform inspired by YouTube.It supports features like **video browsing, trending videos, gaming videos, video details view, saved videos, JWT authentication, and light/dark themes**.
+A React.js application that mimics the functionality of a YouTube-like video streaming platform — **Nxt Watch**.The app provides multiple routes for video exploration such as Home, Trending, Gaming, Saved Videos, and Video Details.It also supports **light/dark themes**, **JWT authentication**, and **state management with Context API**.
 
 ---
 
@@ -10,12 +10,6 @@
 
 - **Failure View:** [Watch Demo](https://assets.ccbp.in/frontend/content/react-js/nxt-watch-failure-output-v0.mp4)  
 
-
----
-
-# 🎬 Nxt Watch App
-
-A React.js application that mimics the functionality of a YouTube-like video streaming platform — **Nxt Watch**.The app provides multiple routes for video exploration such as Home, Trending, Gaming, Saved Videos, and Video Details.It also supports **light/dark themes**, **JWT authentication**, and **state management with Context API**.
 
 ---
 
